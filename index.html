@@ -7,7 +7,8 @@
 <style>
 *{box-sizing:border-box}
 :root{--blue:#07549a;--small:clamp(.8rem,1vw,.94rem);--body:clamp(.94rem,1.2vw,1.15rem);--pad:5vw}
-body{margin:0;color:#181818;font:var(--body)/1.6 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+@font-face{font-family:"Gotham Book";src:local("Gotham Book"),local("Gotham-Book"),local("GothamBook");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+body{margin:0;color:#181818;font:var(--body)/1.6 "Gotham Book",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
 header,footer,nav,.controls,.arrows,a,button{display:flex;align-items:center}
 header,footer,.controls{justify-content:space-between}
 header,footer{margin:auto var(--pad);font-size:var(--small)}
@@ -20,7 +21,7 @@ nav button{border-left:1px solid #ccc;padding-left:2em}
 main{display:grid;grid-template-columns:37% 63%;min-height:79svh}
 article{padding:5vw 2vw 5vw var(--pad);align-self:center}
 h1{margin:0;font-size:clamp(2.6rem,4.8vw,6rem);line-height:1.2;font-weight:500;letter-spacing:-.04em}
-strong{display:block;color:var(--blue);font-size:1.5em;letter-spacing:-.065em;font-weight:400;line-height:1.1;margin-bottom:.1em}
+strong{display:block;color:var(--blue);font-size:1.5em;letter-spacing:normal;font-weight:400;line-height:1.1;margin-bottom:.1em}
 p{margin:.8em 0 3em;color:#53575b;letter-spacing:.015em}
 .download{background:var(--blue);color:white;width:fit-content;padding:.85em 1.45em;gap:1.6em;border-radius:3px}
 .download:hover{color:white;background:#003c72}
