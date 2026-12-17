@@ -50,7 +50,7 @@ p{margin:.4em 0 1.6em}footer{border-top:1px solid #ddd;flex-wrap:wrap;gap:8px}
 .formats h2{font-size:clamp(1.2rem,2vw,1.65rem);font-weight:400}
 .format{display:grid;grid-template-columns:clamp(68px,12vw,142px) 1fr auto;gap:clamp(10px,3vw,48px);align-items:center;border-block:1px solid #ddd;padding:1em 0}
 .format+.format{border-top:none}
-.format img{width:100%;box-shadow:0 1px 5px #0002;cursor:zoom-in}
+.format img{width:auto;max-width:100%;max-height:clamp(68px,10vw,110px);box-shadow:0 1px 5px #0002;cursor:zoom-in}
 .format small{margin:0}
 .format a,.formats p a{display:inline;color:var(--blue);font-size:var(--small)}
 .formats a:hover{text-decoration:underline}
@@ -77,6 +77,11 @@ html[lang=en] .zh,html[lang=zh-CN] .en{display:none}
 <button aria-label="放大拼版 A / Preview A"><img src="pages/print-A.jpg" alt="A4 × 2"></button>
 <div>A ｜ A4 <span class="zh">双拼</span><span class="en">2-up</span><small>13 × 18 cm</small></div>
 <a href="flowleague-2027-A.pdf" download aria-label="下载 A / Download A">↓ PDF</a>
+</div>
+<div class="format">
+<button aria-label="放大拼版 B / Preview B"><img src="pages/print-B.jpg" alt="A4 × 4"></button>
+<div>B ｜ A4 <span class="zh">四拼</span><span class="en">4-up</span><small>9.1 × 12.6 cm</small></div>
+<a href="flowleague-2027-B.pdf" download aria-label="下载 B / Download B">↓ PDF</a>
 </div>
 <p class="zh">尺寸为单张周历的宽 × 高。拼版文件带裁切线，打印时请选择「实际大小（100%）」，不要选择「适合页面」。首页下载的是 E 版原尺寸文件（15.6 × 21.6 cm），未拼版，可自行等比缩放和排版。</p>
 <p class="en">Dimensions refer to one calendar page (width × height). For layouts with crop marks, print at Actual Size (100%), not Fit to Page. The main download is version E, one page per sheet at 15.6 × 21.6 cm. You can scale it proportionally and arrange the pages yourself.</p>
