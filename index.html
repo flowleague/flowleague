@@ -46,6 +46,16 @@ section{padding:9vw 0 64px}#spread{gap:3vw}#spread img{width:43.5vw}
 h1{font-size:8vw}strong{display:inline;font-size:1.2em;margin-right:.32em}
 p{margin:.4em 0 1.6em}footer{border-top:1px solid #ddd;flex-wrap:wrap;gap:8px}
 }
+.formats{margin:6vh var(--pad) 0;border-bottom:1px solid #ddd;padding-bottom:3em}
+.formats h2{font-size:clamp(1.2rem,2vw,1.65rem);font-weight:400}
+.format{display:grid;grid-template-columns:clamp(68px,12vw,142px) 1fr auto;gap:clamp(10px,3vw,48px);align-items:center;border-block:1px solid #ddd;padding:1em 0}
+.format+.format{border-top:none}
+.format img{width:100%;box-shadow:0 1px 5px #0002;cursor:zoom-in}
+.format small{margin:0}
+.format a,.formats p a{display:inline;color:var(--blue);font-size:var(--small)}
+.formats a:hover{text-decoration:underline}
+.formats p{font-size:var(--small);line-height:1.85;max-width:78em;margin:1.4em 0 0}
+html[lang=en] .zh,html[lang=zh-CN] .en{display:none}
 </style>
 <header><img src="logo.svg" alt="flowleague"><nav><a href="mailto:info.flowleague@gmail.com" id="contact">联系 ↗</a><button id="lang">EN</button></nav></header>
 <main>
@@ -61,6 +71,19 @@ p{margin:.4em 0 1.6em}footer{border-top:1px solid #ddd;flex-wrap:wrap;gap:8px}
 <button id="prev" aria-label="上一组 Previous"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M20 10H2l7-7M2 10l7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
 <button id="next" aria-label="下一组 Next"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M2 10h18l-7-7m7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></div>
 </section></main>
+<div class="formats">
+<h2><span class="zh">其他打印版本</span><span class="en">Other print formats</span></h2>
+<div class="format">
+<button aria-label="放大拼版 A / Preview A"><img src="pages/print-A.jpg" alt="A4 × 2"></button>
+<div>A ｜ A4 <span class="zh">双拼</span><span class="en">2-up</span><small>13 × 18 cm</small></div>
+<a href="flowleague-2027-A.pdf" download aria-label="下载 A / Download A">↓ PDF</a>
+</div>
+<p class="zh">尺寸为单张周历的宽 × 高。拼版文件带裁切线，打印时请选择「实际大小（100%）」，不要选择「适合页面」。首页下载的是 E 版原尺寸文件（15.6 × 21.6 cm），未拼版，可自行等比缩放和排版。</p>
+<p class="en">Dimensions refer to one calendar page (width × height). For layouts with crop marks, print at Actual Size (100%), not Fit to Page. The main download is version E, one page per sheet at 15.6 × 21.6 cm. You can scale it proportionally and arrange the pages yourself.</p>
+<p class="zh">除李珊拍摄的照片外，其余照片均来自 <a href="https://toolbox.finland.fi/">Finland Toolbox</a> 所列的图片库。所有照片的版权归各自的摄影师或权利人所有，具体摄影署名见周历内页。</p>
+<p class="en">Except for photographs by Li Shan, all images come from the image libraries listed by <a href="https://toolbox.finland.fi/">Finland Toolbox</a>. Copyright belongs to the respective photographers or rights holders. Individual credits appear on the calendar pages.</p>
+<p>© flowleague · <span class="zh">本日历为公益设计作品，禁止用于任何商业用途。</span><span class="en">This calendar is a non-profit project. Commercial use is prohibited.</span></p>
+</div>
 <footer><span>© flowleague</span><a href="mailto:info.flowleague@gmail.com">info.flowleague@gmail.com</a></footer>
 <dialog><img alt="Calendar"><button aria-label="关闭 Close">×</button></dialog>
 <script>
@@ -80,7 +103,7 @@ prev.onclick=()=>show(-1)
 next.onclick=()=>show(1)
 spread.ontouchstart=e=>x=e.touches[0].clientX
 spread.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>45)show(Math.sign(d))}
-pictures.forEach(img=>img.parentElement.onclick=()=>{modal.firstElementChild.src=img.src;modal.showModal()})
+document.querySelectorAll('#spread img,.format img').forEach(img=>img.parentElement.onclick=()=>{modal.firstElementChild.src=img.src;modal.showModal()})
 modal.onclick=()=>modal.close()
 document.onkeydown=e=>{if(!modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(e.key==='ArrowLeft'?-1:1)}
 lang.onclick=()=>{
