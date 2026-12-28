@@ -1,0 +1,40 @@
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body,body *{font-family:Outfit,"PingFang SC","Microsoft YaHei",sans-serif!important}
+html[lang=en] .zh,html[lang=zh-CN] .en{display:none!important}
+nav #lang{color:inherit;font-size:inherit;text-decoration:none;border-left:1px solid #aaa;padding:0 0 0 1.3em;line-height:1.1;min-height:24px}
+nav #lang:hover{color:var(--blue)}
+.stack section{border-top:1px solid #252320;scroll-margin-top:12px}
+.stack h2{font-size:clamp(26px,2.55vw,45px);letter-spacing:-.02em}
+.stack button{color:inherit;text-decoration:none;display:flex;width:100%;justify-content:space-between;align-items:center;font:inherit;letter-spacing:inherit;padding:clamp(14px,1.4vw,25px) 0}
+.stack button:hover{color:var(--blue)}
+.stack button:after{content:"+";font-weight:300}
+.stack button[aria-expanded=true]:after{content:"−"}
+.pane{max-height:55svh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#aaa transparent}
+.stack .entry{display:grid;grid-template-columns:45% 1fr auto;gap:2vw;align-items:center;padding:clamp(16px,1.45vw,28px) 1vw clamp(16px,1.45vw,28px) 0;border-top:1px solid #ddd}
+.entry:after{content:"↗";font-size:1.15em}
+.stack .entry span{font-size:clamp(20px,1.8vw,30px);letter-spacing:-.015em}
+.stack .entry em{font-style:normal;font-size:clamp(16px,1.4vw,24px);margin:0;color:inherit}
+.stack .spread{margin:0;padding:0;background:none;display:flex;gap:10px;justify-content:flex-end}
+.stack .spread img{width:40%;max-width:168px;height:auto}
+.stack #projects .entry{grid-template-columns:1fr 48% auto;padding-block:1.8vw}
+.stack #projects .entry span{font-size:clamp(24px,3.3vw,60px);line-height:1.14;text-wrap:balance}
+.stack #projects .pane{max-height:45svh}
+article,article h1,article h2{letter-spacing:normal}
+article{font-size:clamp(18px,1.35vw,22px);line-height:1.68}
+article h1{letter-spacing:-.03em}
+html[lang=zh-CN] article{line-height:1.85}
+html[lang=zh-CN] .stack .entry span{letter-spacing:0}
+@media(max-width:700px){
+ header nav{gap:3vw;font-size:clamp(13px,3.6vw,16px)}
+ header nav #lang{padding-left:2.5vw}
+ header a img{width:clamp(76px,23vw,130px)}
+ .stack #projects .entry{grid-template-columns:1fr auto;padding:16px 0 24px}
+ .stack .spread{grid-column:1/3;grid-row:2;justify-content:center;margin-top:10px;background:#f5f5f4;padding:14px}
+ .stack .spread img{max-width:125px}
+ .stack .entry{grid-template-columns:1fr auto;gap:6px}
+ .stack .entry:after{grid-column:2;grid-row:1}
+ .stack .entry em{grid-column:1}
+ .stack .pane{max-height:56svh}
+ .stack #projects .pane{max-height:46svh}
+}

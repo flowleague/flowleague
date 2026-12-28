@@ -56,14 +56,14 @@ p{margin:.4em 0 1.6em}footer{border-top:1px solid #ddd;flex-wrap:wrap;gap:8px}
 .formats a:hover{text-decoration:underline}
 .formats p{font-size:var(--small);line-height:1.85;max-width:78em;margin:1.4em 0 0}
 html[lang=en] .zh,html[lang=zh-CN] .en{display:none}
-</style>
-<header><a href="./"><img src="logo.svg" alt="flowleague"></a><nav><a href="./#projects">Projects</a><a href="mailto:info.flowleague@gmail.com" id="contact">联系 ↗</a><button id="lang">EN</button></nav></header>
+</style><link rel="stylesheet" href="interface.css">
+<header><a href="./"><img src="logo.svg" alt="flowleague"></a><nav><a data-zh="项目" href="./#projects">Projects</a><a href="mailto:info.flowleague@gmail.com" id="contact" data-zh="联系 ↗">Contact ↗</a><button id="lang">EN</button></nav></header>
 <main>
 <article>
-<h1><strong>2027</strong>中芬周历</h1>
-<p lang="en">China–Finland Weekly Calendar</p>
-<a class="download" href="flowleague-2027.pdf" download><span id="label">下载 PDF</span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
-<small id="size">46.2 MB · 仅限非商业使用</small>
+<h1><strong>2027</strong><span class="zh">中芬周历</span><span class="en">China–Finland Weekly Calendar</span></h1>
+
+<a class="download" href="flowleague-2027.pdf" download><span id="label" data-zh="下载 PDF">Download PDF</span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+<small id="size" data-zh="46.2 MB · 仅限非商业使用">46.2 MB · Non-commercial use only</small>
 </article>
 <section>
 <div id="spread"><button><img src="pages/p-01.jpg" alt="01"></button><button><img src="pages/p-04.jpg" alt="04"></button></div>
@@ -121,14 +121,4 @@ spread.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>45)show
 document.querySelectorAll('#spread img,.format img').forEach(img=>img.parentElement.onclick=()=>{modal.firstElementChild.src=img.src;modal.showModal()})
 modal.onclick=()=>modal.close()
 document.onkeydown=e=>{if(!modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(e.key==='ArrowLeft'?-1:1)}
-lang.onclick=()=>{
- en=!en
- document.documentElement.lang=en?'en':'zh-CN'
- lang.textContent=en?'中文':'EN'
- contact.textContent=en?'Contact ↗':'联系 ↗'
- label.textContent=en?'Download PDF':'下载 PDF'
- document.getElementById('size').textContent='46.2 MB · '+(en?'Non-commercial use only':'仅限非商业使用')
- show(0)
-}
-</script>
-</html>
+</script><script src="language.js"></script></html>
