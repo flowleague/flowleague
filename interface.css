@@ -25,11 +25,27 @@ article{font-size:clamp(18px,1.35vw,22px);line-height:1.68}
 article h1{letter-spacing:-.03em}
 html[lang=zh-CN] article{line-height:1.85}
 html[lang=zh-CN] .stack .entry span{letter-spacing:0}
-.profile{grid-template-columns:clamp(88px,14vw,143px) minmax(0,1fr);align-items:end;gap:clamp(12px,1.25vw,22px);line-height:1.4;font-size:clamp(14px,1.35vw,21px)}
-.profile img{width:100%;justify-self:start}
+.intro{max-width:42em;font-size:clamp(18px,1.65vw,27px);line-height:1.55;margin:0 0 clamp(32px,4vw,76px)}
+.intro .zh{line-height:1.85}
+.profile{grid-template-columns:clamp(172px,28vw,286px) minmax(0,1fr);align-items:end;gap:clamp(16px,2vw,36px);line-height:1.45;font-size:clamp(15px,1.35vw,21px)}
+.profile img{width:100%;height:auto;justify-self:start}
 .profile h1{font-size:clamp(23px,2vw,32px);margin:0 0 .38em}
-.profile div{margin-bottom:-.18em}
+.profile .identity{margin-bottom:-.22em}
+.profile address{margin-top:1.3em;font-size:clamp(14px,1.2vw,19px);font-style:normal;line-height:1.6}
+.profile address a{display:block;width:fit-content}
+@media(max-width:520px){
+ .profile{grid-template-columns:minmax(0,1fr) max-content;gap:14px;font-size:14px}
+ .profile address{font-size:13px;margin-top:1em}
+ .profile img{max-width:210px}
+ .intro{font-size:16px}
+}
+@media(max-width:355px){
+ .profile .identity{display:contents}
+ .profile address{grid-column:1/-1;margin:0}
+}
 @media(max-width:700px){
+ .stack #archive .entry:after{content:none}
+ .stack #archive .entry{grid-template-columns:minmax(0,1fr);padding-right:0}
  header nav{gap:3vw;font-size:clamp(13px,3.6vw,16px)}
  header nav #lang{padding-left:2.5vw}
  header a img{width:clamp(76px,23vw,130px)}
